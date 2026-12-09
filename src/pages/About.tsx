@@ -41,7 +41,7 @@ export default function About() {
                 <Award className="w-6 h-6 text-green-700" />
                 <h2 className="text-3xl font-bold text-gray-900">Our History</h2>
               </div>
-              <p className="text-gray-600 leading-relaxed whitespace-pre-line">{about?.history || 'Founded in 1985, our hospital has been serving the community for over 40 years.'}</p>
+              <p className="text-gray-600 leading-relaxed whitespace-pre-line">{about?.history || 'Charles Kulwa Memorial Hospital is a private healthcare institution located in Uyovu Ward, Bukombe District, Geita Region, Tanzania. Established in 1997, the hospital has grown over the years to become a trusted healthcare provider in the community. Officially accredited as a hospital in 2020, it continues to expand its services and improve healthcare delivery. The hospital is committed to providing quality, affordable, and accessible healthcare services while putting patients\' needs first.'}</p>
             </div>
             <div className="rounded-xl overflow-hidden shadow-lg">
               <img
