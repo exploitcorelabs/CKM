@@ -318,36 +318,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="bg-white py-12 border-b">
-        <div className="container-width">
-          <ScrollReveal animation="fade-in">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div className="text-center">
-              <Clock className="w-8 h-8 text-green-700 mx-auto mb-2" />
-              <div className="text-2xl font-bold text-gray-900">24/7</div>
-              <div className="text-sm text-gray-600">Emergency Care</div>
-            </div>
-            <div className="text-center">
-              <Users className="w-8 h-8 text-green-700 mx-auto mb-2" />
-              <div className="text-2xl font-bold text-gray-900">500+</div>
-              <div className="text-sm text-gray-600">Medical Staff</div>
-            </div>
-            <div className="text-center">
-              <Award className="w-8 h-8 text-green-700 mx-auto mb-2" />
-              <div className="text-2xl font-bold text-gray-900">40+</div>
-              <div className="text-sm text-gray-600">Years of Service</div>
-            </div>
-            <div className="text-center">
-              <Activity className="w-8 h-8 text-green-700 mx-auto mb-2" />
-              <div className="text-2xl font-bold text-gray-900">50+</div>
-              <div className="text-sm text-gray-600">Departments</div>
-            </div>
-          </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
       {/* Executive Director's Statement */}
       {home?.director_name && home?.director_statement && (
         <section className="section-padding bg-white">
