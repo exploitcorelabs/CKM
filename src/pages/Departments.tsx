@@ -28,8 +28,6 @@ export default function Departments() {
     <div>
       {/* Hero */}
       <section className="bg-green-50 py-14 md:py-16">
-        <div className="absolute top-8 right-8 w-40 h-40 rounded-full bg-white/5 blur-2xl" />
-        <div className="absolute bottom-10 left-10 w-56 h-56 rounded-full bg-emerald-300/10 blur-3xl" />
         <div className="relative container-width text-center">
           <ScrollReveal animation="fade-up">
             <div className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full text-sm font-medium mb-5 border border-green-100 text-green-800">
