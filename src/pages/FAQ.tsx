@@ -31,14 +31,16 @@ export default function FAQPage() {
           <p className="text-white/80 text-lg">Find answers to common questions about our services.</p>
         </div>
       </div>
-      <section className="section-padding bg-gray-50">
+      <section className="section-padding bg-white">
         <div className="container-width max-w-3xl">
           <div className="space-y-4">
             {items.map((item) => (
               <div key={item.id} className="bg-white rounded-xl shadow-sm overflow-hidden">
                 <button
+                  type="button"
+                  aria-expanded={openId === item.id}
                   onClick={() => setOpenId(openId === item.id ? null : item.id)}
-                  className="w-full flex items-center justify-between p-5 text-left"
+                  className="w-full flex items-center justify-between gap-4 p-5 text-left"
                 >
                   <div className="flex items-center gap-3">
                     <HelpCircle className="w-5 h-5 text-green-700 flex-shrink-0" />
