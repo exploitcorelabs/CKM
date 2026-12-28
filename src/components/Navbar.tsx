@@ -82,15 +82,44 @@ export default function Navbar() {
     <header className={`sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-100 transition-shadow ${scrolled ? 'shadow-sm' : ''}`}>
       <div className="bg-green-900 text-white">
         <div className="container-width min-h-9 flex items-center justify-between gap-4 text-xs sm:text-sm">
-          <a href={`tel:${emergencyPhone.replace(/[^0-9+]/g, '')}`} className="inline-flex items-center gap-2 font-medium hover:text-green-100">
+          <a href={`tel:${emergencyPhone.replace(/[^0-9+]/g, '')}`} className="inline-flex shrink-0 items-center gap-2 font-medium hover:text-green-100">
             <Phone className="w-3.5 h-3.5" />
             <span>{t('topbar.emergency')}: {emergencyPhone}</span>
           </a>
-          <div className="hidden sm:flex items-center gap-2 text-white/80">
+          <div className="min-w-0 flex-1 sm:max-w-[58%] text-white/90">
             {hasAnnouncements ? (
-              <span className="truncate max-w-[48vw]">{announcements[0]}</span>
+              <div
+                className="group overflow-hidden"
+                aria-label="Hospital announcements"
+                role="region"
+              >
+                <div
+                  className="announcement-marquee flex w-max items-center hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]"
+                  style={{ animationDuration: `${Math.max(12, Number(topBar?.marquee_speed) || 30)}s` }}
+                >
+                  <div className="announcement-copy flex shrink-0 items-center" >
+                    {announcements.map((announcement, index) => (
+                      <span key={`primary-${index}`} className="inline-flex items-center whitespace-nowrap px-6 text-xs sm:text-sm">
+                        {announcement}
+                        {index < announcements.length - 1 && <span className="ml-6 text-white/50" aria-hidden="true">•</span>}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="announcement-copy flex shrink-0 items-center" aria-hidden="true">
+                    {announcements.map((announcement, index) => (
+                      <span key={`duplicate-${index}`} className="inline-flex items-center whitespace-nowrap px-6 text-xs sm:text-sm">
+                        {announcement}
+                        {index < announcements.length - 1 && <span className="ml-6 text-white/50" aria-hidden="true">•</span>}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
             ) : (
-              <><Clock className="w-3.5 h-3.5" /><span>{topBar?.working_hours || t('topbar.workingHours')}</span></>
+              <div className="hidden sm:flex items-center justify-end gap-2 text-white/80">
+                <Clock className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">{topBar?.working_hours || t('topbar.workingHours')}</span>
+              </div>
             )}
           </div>
         </div>
