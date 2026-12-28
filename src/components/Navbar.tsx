@@ -82,7 +82,7 @@ export default function Navbar() {
     <header className={`sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-100 transition-shadow ${scrolled ? 'shadow-sm' : ''}`}>
       <div className="bg-green-900 text-white">
         <div className="container-width min-h-9 flex items-center justify-between gap-4 text-xs sm:text-sm">
-          <a href={`tel:${emergencyPhone.replace(/[^+\\d]/g, '')}`} className="inline-flex items-center gap-2 font-medium hover:text-green-100">
+          <a href={`tel:${emergencyPhone.replace(/[^0-9+]/g, '')}`} className="inline-flex items-center gap-2 font-medium hover:text-green-100">
             <Phone className="w-3.5 h-3.5" />
             <span>{t('topbar.emergency')}: {emergencyPhone}</span>
           </a>
