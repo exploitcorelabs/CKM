@@ -1,11 +1,11 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Clock, Users, Award, Activity, Phone, Mail, MapPin, ChevronLeft, ChevronRight as ChevronRightIcon, ShieldCheck, Quote, Stethoscope, FlaskConical, Pill, HeartPulse, Video, BookOpen, Apple, Droplet, Baby, Brain, Syringe, Bug, Flower2, ExternalLink, Siren, CalendarHeart, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Users, Award, Activity, Phone, Mail, MapPin, ChevronLeft, ChevronRight as ChevronRightIcon, ShieldCheck, Quote, Stethoscope, FlaskConical, Pill, HeartPulse, Video, BookOpen, Apple, Droplet, Baby, Brain, Syringe, Bug, Flower2, ExternalLink, Siren, CalendarHeart, type LucideIcon } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import type { HomepageContent, Service, NewsItem, ContactInfo, HeroSlide, FAQ, CKMTVVideo } from '../types';
 import ScrollReveal from '../components/ScrollReveal';
-import { useLanguage, type Language } from '../context/LanguageContext';
-import { HelpCircle, ChevronDown, Sparkles } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { HelpCircle, ChevronDown } from 'lucide-react';
 
 function getYouTubeEmbedUrl(url: string): string | null {
   try {
