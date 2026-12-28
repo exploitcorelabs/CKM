@@ -132,7 +132,7 @@ export default function Home() {
         </div>
 
         {/* Skeleton Services */}
-        <div className="section-padding bg-gray-50">
+        <div className="section-padding bg-white">
           <div className="container-width">
             <div className="text-center mb-12 space-y-3">
               <div className="h-8 w-48 bg-gray-200 rounded-lg mx-auto" />
@@ -155,7 +155,7 @@ export default function Home() {
         </div>
 
         {/* Skeleton Insurance */}
-        <div className="section-padding bg-gradient-to-br from-emerald-50 to-green-50">
+        <div className="section-padding bg-white">
           <div className="container-width">
             <div className="text-center mb-12 space-y-3">
               <div className="h-6 w-40 bg-gray-200 rounded-full mx-auto" />
@@ -191,19 +191,6 @@ export default function Home() {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* New Year thank-you band (seasonal, homepage only) */}
-      {isNewYearSeason() && (
-        <div className="relative overflow-hidden bg-gradient-to-r from-emerald-900 via-green-800 to-emerald-900 text-white">
-          <div className="container-width py-3 text-center">
-            <p className="text-xs sm:text-sm font-medium tracking-wide text-white/95">
-              <Sparkles className="inline w-4 h-4 text-yellow-300 mr-1.5 -mt-0.5" />
-              As we step into 2027, we thank our community for 28 years of trust.
-              <Sparkles className="inline w-4 h-4 text-yellow-300 ml-1.5 -mt-0.5" />
-            </p>
           </div>
         </div>
       )}
@@ -323,7 +310,7 @@ export default function Home() {
         <section className="section-padding bg-white">
           <div className="container-width">
             <ScrollReveal animation="fade-up">
-              <div className="max-w-5xl mx-auto bg-gradient-to-br from-emerald-50 via-white to-green-50 rounded-3xl shadow-lg overflow-hidden">
+              <div className="max-w-5xl mx-auto bg-white rounded-2xl border border-gray-100 overflow-hidden">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-0">
                   {/* Photo */}
                   <div className="relative md:col-span-1 bg-gradient-to-br from-emerald-600 to-green-800 p-8 flex items-center justify-center">
@@ -380,7 +367,7 @@ export default function Home() {
           </ScrollReveal>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6">
             {/* NHIF */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 text-center hover:shadow-lg hover:border-emerald-200 transition-all duration-300 group">
+            <div className="bg-white rounded-xl border border-gray-100 bg-white p-5 text-center transition-shadow duration-200 hover:shadow-md group">
               <div className="w-20 h-20 mx-auto mb-4 flex items-center justify-center group-hover:scale-105 transition-transform">
                 <img
                   src="/images/insurance/services/MHIF_IMAGE.jpg"
@@ -528,12 +515,12 @@ export default function Home() {
           <div className="container-width">
             <ScrollReveal animation="fade-up" className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Latest News</h2>
-              <p className="text-gray-600 max-w-2xl mx-auto">Stay updated with the latest happenings at City Hospital.</p>
+              <p className="text-gray-600 max-w-2xl mx-auto">Hospital announcements, health updates and stories from our team.</p>
             </ScrollReveal>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {latestNews.map((item, i) => (
                 <ScrollReveal key={item.id} animation="fade-up" delay={i * 100}>
-                <Link to={`/news/${item.id}`} className="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow group block">
+                <Link to={`/news/${item.id}`} className="bg-white rounded-xl border border-gray-100 overflow-hidden transition-shadow hover:shadow-md group block">
                   <div className="h-48 overflow-hidden">
                     <img src={item.featured_image || ''} alt={item.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                   </div>
@@ -563,7 +550,7 @@ export default function Home() {
           <div className="container-width max-w-3xl">
             <ScrollReveal animation="fade-up" className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Frequently Asked Questions</h2>
-              <p className="text-gray-600 max-w-2xl mx-auto">Find answers to common questions about our services.</p>
+              <p className="text-gray-600 max-w-2xl mx-auto">Answers to common questions about hospital services and visits.</p>
             </ScrollReveal>
             <div className="space-y-4">
               {faqs.map((item, i) => (
@@ -571,7 +558,7 @@ export default function Home() {
                   <div className="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow">
                     <button
                       onClick={() => setOpenFaq(openFaq === item.id ? null : item.id)}
-                      className="w-full flex items-center justify-between p-5 text-left"
+                      className="w-full flex items-center justify-between gap-4 p-5 text-left"
                     >
                       <div className="flex items-center gap-3">
                         <HelpCircle className="w-5 h-5 text-green-700 flex-shrink-0" />
