@@ -100,11 +100,11 @@ export default function Contact() {
 
   return (
     <div className="bg-white">
-      <section className="bg-green-950 text-white">
+      <section className="border-b border-gray-100 bg-green-50">
         <div className="container-width py-14 md:py-20">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-green-300">Charles Kulwa Memorial Hospital</p>
-          <h1 className="max-w-3xl text-4xl font-bold tracking-tight md:text-5xl">{t('contact.title')}</h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-green-100/80 md:text-lg">{t('contact.subtitle')}</p>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-green-800">Charles Kulwa Memorial Hospital</p>
+          <h1 className="max-w-3xl text-3xl font-bold tracking-tight text-gray-950 md:text-4xl">{t('contact.title')}</h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-gray-600 md:text-lg">{t('contact.subtitle')}</p>
         </div>
       </section>
 

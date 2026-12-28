@@ -1,144 +1,104 @@
-import { useState } from 'react';
-import { ExternalLink, Calendar, Clock, Stethoscope, Phone, Mail, MapPin, ChevronRight, UserRound, ArrowRight, Sparkles } from 'lucide-react';
+import { CalendarDays, ExternalLink, MapPin, Phone, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import ScrollReveal from '../components/ScrollReveal';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Clinic() {
+  const { language } = useLanguage();
+  const isSwahili = language === 'sw';
   const timetableUrl = 'https://timetable.ckmhospital.org';
-  const [hoveredCard, setHoveredCard] = useState<number | null>(null);
-
-  const contactCards = [
-    { icon: Phone, title: 'Piga Simu', text: '+255 786 013 232 / +255 756 339 619', accent: 'emerald' },
-    { icon: Mail, title: 'Tuma Ujumbe', text: 'Wasiliana nasi kupitia fomu ya mawasiliano.', accent: 'sky' },
-    { icon: MapPin, title: 'Fika Hospitali', text: 'Runzewe Wilayani Bukombe Mkoani Geita', accent: 'amber' },
-  ];
-
-  const accentMap: Record<string, { bg: string; text: string; ring: string; hoverBg: string }> = {
-    emerald: { bg: 'bg-emerald-50', text: 'text-emerald-600', ring: 'ring-emerald-200', hoverBg: 'group-hover:bg-emerald-100' },
-    sky: { bg: 'bg-sky-50', text: 'text-sky-600', ring: 'ring-sky-200', hoverBg: 'group-hover:bg-sky-100' },
-    amber: { bg: 'bg-amber-50', text: 'text-amber-600', ring: 'ring-amber-200', hoverBg: 'group-hover:bg-amber-100' },
-  };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Hero */}
-      <section className="relative bg-green-900 text-white overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://images.pexels.com/photos/263402/pexels-photo-263402.jpeg?auto=compress&cs=tinysrgb&w=1920')] bg-cover bg-center opacity-15" />
-        <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/50 to-transparent" />
-
-
-        <div className="relative container-width section-padding py-16 md:py-24 text-center">
-          <ScrollReveal animation="fade-up">
-            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-medium mb-5 border border-white/20">
-              <Stethoscope className="w-4 h-4" />
-              Specialist Clinic
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal animation="fade-up" delay={100}>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-5 leading-tight">
-              Madaktari Bingwa
-            </h1>
-          </ScrollReveal>
-
-          <ScrollReveal animation="fade-up" delay={200}>
-            <p className="text-lg md:text-xl text-emerald-100 mb-8 max-w-2xl mx-auto leading-relaxed">
-              Tazama ratiba ya madaktari bingwa wetu. Piga simu au fika hospitali kwa miadi.
-            </p>
-          </ScrollReveal>
-
-          <ScrollReveal animation="scale" delay={300}>
-            <a
-              href={timetableUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2.5 bg-white text-emerald-700 px-7 py-4 rounded-xl font-semibold shadow-xl shadow-emerald-900/20 hover:shadow-2xl hover:shadow-emerald-900/30 transition-all duration-300 hover:-translate-y-0.5"
-            >
-              <Calendar className="w-5 h-5 transition-transform group-hover:scale-110" />
-              View Hospital Timetable
-              <ExternalLink className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-          </ScrollReveal>
+    <div className="min-h-screen bg-white">
+      <section className="border-b border-gray-100 bg-green-50 py-14 md:py-16">
+        <div className="container-width">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-green-800">
+            {isSwahili ? 'Huduma za kliniki' : 'Clinic services'}
+          </p>
+          <h1 className="max-w-3xl text-3xl font-bold tracking-tight text-gray-950 md:text-4xl">
+            {isSwahili ? 'Kliniki ya Madaktari Bingwa' : 'Specialist Clinic'}
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-gray-600 md:text-lg">
+            {isSwahili
+              ? 'Pata taarifa kuhusu ratiba ya madaktari bingwa na namna ya kuwasiliana na hospitali kwa ajili ya miadi.'
+              : 'Find specialist doctor schedules and learn how to contact the hospital to arrange an appointment.'}
+          </p>
         </div>
       </section>
 
-      {/* Timetable Portal Card */}
-      <section className="bg-white -mt-8 relative z-10">
+      <section className="section-padding">
         <div className="container-width">
-          <ScrollReveal animation="scale">
-            <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-100 p-8 md:p-12 text-center overflow-hidden relative">
-              {/* Decorative gradient bar */}
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-600" />
-
-              <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-500 to-green-700 flex items-center justify-center mx-auto mb-6 shadow-lg shadow-emerald-500/20">
-                <Clock className="w-10 h-10 text-white" />
+          <div className="mx-auto max-w-4xl rounded-xl border border-gray-200 bg-white p-6 md:p-10">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-green-50 text-green-800">
+                <CalendarDays className="h-7 w-7" />
               </div>
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">Hospital Timetable Portal</h2>
-              <p className="text-gray-600 mb-8 max-w-xl mx-auto leading-relaxed">
-                Our full specialist doctor timetable is available on our dedicated timetable portal.
-                Click the button below to view the complete schedule.
-              </p>
+              <div className="flex-1">
+                <h2 className="text-xl font-semibold text-gray-900">
+                  {isSwahili ? 'Ratiba ya Madaktari Bingwa' : 'Specialist Doctor Timetable'}
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-gray-600">
+                  {isSwahili
+                    ? 'Ratiba kamili ya madaktari bingwa inapatikana kwenye tovuti yetu ya ratiba.'
+                    : 'The complete specialist doctor schedule is available on our dedicated timetable portal.'}
+                </p>
+              </div>
               <a
                 href={timetableUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2.5 px-7 py-4 bg-gradient-to-r from-emerald-600 to-green-700 hover:from-emerald-700 hover:to-green-800 text-white rounded-xl font-semibold transition-all duration-300 shadow-lg shadow-emerald-600/25 hover:shadow-xl hover:shadow-emerald-600/30 hover:-translate-y-0.5"
+                className="btn-primary shrink-0"
               >
-                <ExternalLink className="w-5 h-5 transition-transform group-hover:rotate-12" />
-                Open timetable.ckmhospital.org
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                {isSwahili ? 'Fungua ratiba' : 'View timetable'}
+                <ExternalLink className="h-4 w-4" />
               </a>
             </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* How to Get an Appointment */}
-      <section className="bg-gray-50 section-padding">
-        <div className="container-width">
-          <ScrollReveal animation="fade-up" className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-700 px-4 py-1.5 rounded-full text-sm font-semibold mb-4">
-              <UserRound className="w-4 h-4" />
-              Miadi
-            </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">Jinsi ya Kupata Miadi</h2>
-            <p className="text-gray-600 max-w-xl mx-auto">
-              Piga simu au fika hospitali kupata miadi na daktari bingwa wetu.
-            </p>
-          </ScrollReveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {contactCards.map((card, i) => {
-              const accent = accentMap[card.accent];
-              const Icon = card.icon;
-              return (
-                <ScrollReveal key={i} animation="fade-up" delay={i * 120}>
-                  <div
-                    className="group bg-white rounded-2xl p-7 shadow-sm border border-gray-100 hover:shadow-md hover:border-green-200 transition-shadow duration-200"
-                    onMouseEnter={() => setHoveredCard(i)}
-                    onMouseLeave={() => setHoveredCard(null)}
-                  >
-                    <div className={`w-14 h-14 rounded-xl ${accent.bg} ${accent.text} flex items-center justify-center mb-5 ring-4 ${accent.ring} transition-all duration-300 ${hoveredCard === i ? 'scale-110' : ''} ${accent.hoverBg}`}>
-                      <Icon className="w-7 h-7" />
-                    </div>
-                    <h3 className="font-bold text-gray-900 text-lg mb-2">{card.title}</h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">{card.text}</p>
-                  </div>
-                </ScrollReveal>
-              );
-            })}
           </div>
 
-          <ScrollReveal animation="fade-up" delay={400} className="text-center mt-10">
-            <Link
-              to="/contact"
-              className="group inline-flex items-center gap-2.5 bg-gradient-to-r from-emerald-600 to-green-700 hover:from-emerald-700 hover:to-green-800 text-white px-7 py-4 rounded-xl font-semibold shadow-lg shadow-emerald-600/25 hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5"
-            >
-              <Sparkles className="w-5 h-5 transition-transform group-hover:scale-110" />
-              Wasiliana Nasi
-              <ChevronRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </ScrollReveal>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            <article className="rounded-xl border border-gray-200 p-6">
+              <Phone className="h-5 w-5 text-green-800" />
+              <h3 className="mt-4 font-semibold text-gray-900">
+                {isSwahili ? 'Piga simu' : 'Call the hospital'}
+              </h3>
+              <a href="tel:+255756339619" className="mt-2 block text-sm text-gray-600 hover:text-green-800">
+                +255 756 339 619
+              </a>
+              <a href="tel:+255786013232" className="mt-1 block text-sm text-gray-600 hover:text-green-800">
+                +255 786 013 232
+              </a>
+            </article>
+
+            <article className="rounded-xl border border-gray-200 p-6">
+              <MapPin className="h-5 w-5 text-green-800" />
+              <h3 className="mt-4 font-semibold text-gray-900">
+                {isSwahili ? 'Mahali tulipo' : 'Find the hospital'}
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-gray-600">
+                {isSwahili ? 'Uyovu, Wilaya ya Bukombe, Mkoa wa Geita' : 'Uyovu, Bukombe District, Geita Region'}
+              </p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Charles+Kulwa+Memorial+Hospital+Uyovu+Bukombe+Tanzania"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-green-800 hover:text-green-900"
+              >
+                {isSwahili ? 'Pata maelekezo' : 'Get directions'} <ExternalLink className="h-4 w-4" />
+              </a>
+            </article>
+
+            <article className="rounded-xl border border-gray-200 p-6">
+              <CalendarDays className="h-5 w-5 text-green-800" />
+              <h3 className="mt-4 font-semibold text-gray-900">
+                {isSwahili ? 'Panga miadi' : 'Arrange an appointment'}
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-gray-600">
+                {isSwahili ? 'Wasiliana nasi ili kupata maelezo kuhusu miadi.' : 'Contact our team for appointment information.'}
+              </p>
+              <Link to="/contact" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-green-800 hover:text-green-900">
+                {isSwahili ? 'Wasiliana nasi' : 'Contact us'} <ArrowRight className="h-4 w-4" />
+              </Link>
+            </article>
+          </div>
         </div>
       </section>
     </div>
