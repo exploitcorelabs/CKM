@@ -13,14 +13,27 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-semibold;
   }
+  :focus-visible {
+    @apply outline-none ring-2 ring-green-600 ring-offset-2;
+  }
 }
 
 @layer components {
-  .btn-primary {
-    @apply bg-green-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-800 transition-colors;
+  /* Shared button system: consistent height, radius, hover lift, press effect, focus ring */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full font-semibold text-sm md:text-base transition-all duration-200 ease-out select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2 active:scale-[0.97];
   }
-  .btn-secondary {
-    @apply bg-red-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-800 transition-colors;
+  .btn-primary {
+    @apply btn bg-green-700 text-white shadow-md shadow-green-700/20 hover:bg-green-800 hover:shadow-lg hover:shadow-green-700/25 hover:-translate-y-0.5;
+  }
+  .btn-emergency {
+    @apply btn bg-red-600 text-white shadow-md shadow-red-600/25 hover:bg-red-700 hover:shadow-lg hover:shadow-red-600/30 hover:-translate-y-0.5;
+  }
+  .btn-outline {
+    @apply btn border-2 border-green-700 text-green-700 bg-transparent hover:bg-green-700 hover:text-white;
+  }
+  .btn-outline-light {
+    @apply btn border-2 border-white/70 text-white bg-transparent hover:bg-white hover:text-gray-900;
   }
   .section-padding {
     @apply py-16 md:py-20;
@@ -37,5 +50,53 @@
   }
   .animate-marquee {
     animation: marquee linear infinite;
+  }
+  @keyframes marquee-sm {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .animate-marquee-sm {
+    animation: marquee-sm linear infinite;
+  }
+
+  /* New Year shimmer for the 2027 ribbon */
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  .animate-shimmer {
+    background-size: 200% auto;
+    animation: shimmer 3s linear infinite;
+  }
+
+  /* Slow-drifting hero sparkles */
+  @keyframes sparkle-drift {
+    0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.5; }
+    100% { transform: translate3d(12px, -120px, 0) scale(1.4); opacity: 0; }
+  }
+  .animate-sparkle {
+    animation: sparkle-drift linear infinite;
+  }
+
+  /* Staggered mobile menu entry */
+  @keyframes menu-slide-down {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-menu-item {
+    opacity: 0;
+    animation: menu-slide-down 0.35s ease-out forwards;
+  }
+
+  /* Hero sparkles are hidden for visitors who prefer reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-sparkle,
+    .animate-shimmer,
+    .animate-menu-item {
+      animation: none;
+      opacity: 1;
+    }
   }
 }

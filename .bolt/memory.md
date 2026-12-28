@@ -14,22 +14,23 @@
 
 ## Visual design & UX direction
 
-- Brand colors: green (primary/emergency-adjacent CTA), red (announcement strip, emergency), white/dark neutrals. Moving toward softer reds, dark-green gradient footer, subtle gradients.
-- **Header**: refined announcement strip; nav with spaced items and underline-style active highlight (replacing plain background boxes); animated hamburger with slide-down staggered mobile menu; shadow + blur transparency on scroll; pill-style language switch; "Book Appointment" header CTA.
-- **Buttons**: one shared system — primary (green), emergency (red), outline (white border) — consistent height, rounded, hover lift, press effect, visible focus outlines, larger mobile tap targets.
-- **Footer**: dark green gradient, logo + tagline + circular social icons, two link columns (Quick Links, Contact Info) with hover arrows, bottom bar with copyright and "Back to top" button.
-- **Interactions/animations**: prefer subtle, performance-friendly effects (e.g., slow-drifting hero sparkles); always respect `prefers-reduced-motion`.
-- **Standards**: consistent spacing/heading scales across pages, WCAG-readable contrast, mobile-first responsive checks, build verification after UI passes.
+- Brand colors: green (primary CTA), red (announcement strip, emergency), white/dark neutrals; softer reds, dark-green gradient footer, subtle gradients.
+- **Header (implemented)**: red-gradient announcement strip; underline-style active nav highlight; shadow + blur on scroll; animated hamburger with staggered slide-down mobile menu; pill-style language switch left of logo; "Book Appointment" header CTA (also at bottom of mobile menu).
+- **Buttons (implemented)**: one shared system — primary (green), emergency (red), outline (white border) — consistent rounded shape, hover lift, press effect, visible focus rings, 44px mobile tap targets. Used on hero CTAs; available site-wide.
+- **Footer (implemented)**: dark green gradient, logo + tagline + circular social icons, Quick Links/Contact Info columns with hover arrows, "Open 24/7" card with booking button, tappable phone/email links with real contact details as fallbacks, bottom bar with copyright and "Back to top".
+- **Interactions**: subtle, performance-friendly (hero golden sparkles); respect `prefers-reduced-motion` throughout.
+- **i18n**: missing translation keys surfaced during implementation (header/footer CTA) — new bilingual entries added; verify `t` fallback behavior when adding keys.
 - Stack per `.bolt/prompt` global instructions (Vite + React, Tailwind, lucide-react only; no extra UI/icon packages).
 
 ## Decisions, constraints & rationale
 
 - About-page content is **database-driven**: visible text comes from a stored record when present, with hardcoded fallback in the component; edits must be applied in both places. Admin panel edits override seeded/fallback text.
-- New Year 2027 effects are **time-boxed**: ribbon/badge shown late Dec–early Jan with auto-removal; homepage thank-you band ("28 years of trust") designed to be easily toggled off after the season.
-- 2027 UI refresh plan agreed: header, buttons, footer, New Year touches, and an accessibility/consistency polish pass.
+- New Year 2027 effects are **time-boxed via a hardcoded date check** (Dec 20 – Jan 7, auto-removal, no manual cleanup). Deliberate code-based control, not an admin setting; admin-toggleable flag would be a small follow-up if requested.
+- Homepage thank-you band ("28 years of trust") is seasonal and disappears automatically.
+- 2027 UI refresh plan (header, buttons, footer, New Year touches, accessibility/consistency pass) — **implemented and build verified**.
 
 ## Open questions & assumptions
 
 - Assumption: other About-page sections (and possibly other pages) follow the DB-with-fallback pattern — confirm before editing.
 - Unknown: whether other site content (services, contact info, leadership) is seeded or managed solely via the admin panel.
-- Unconfirmed: exact holiday-window dates and how the seasonal effects should be toggled (hardcoded date check vs. admin/settings flag).
+- Unresolved: whether seasonal effects should become admin/settings-toggleable rather than the current hardcoded date check.

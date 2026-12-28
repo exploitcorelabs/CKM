@@ -45,6 +45,7 @@ const translations: Record<string, { en: string; sw: string }> = {
 
   // Home page
   'home.heroBadge': { en: '24/7 Emergency & Specialist Care', sw: 'Dharura 24/7 & Huduma ya Wataalamu' },
+  'home.hero.cta': { en: 'Book Appointment', sw: 'Weka Miadi' },
   'home.heroText': { en: 'Compassionate, high-quality healthcare with modern facilities, experienced professionals, and patient-first service.', sw: 'Huduma ya afya yenye huruma na ubora wa juu, vifaa vya kisasa, wataalamu wenye uzoefu, na kipaumbele kwa mgonjwa.' },
   'home.stats.emergency': { en: 'Emergency Care', sw: 'Huduma ya Dharura' },
   'home.stats.staff': { en: 'Medical Staff', sw: 'Wafanyakazi wa Tiba' },

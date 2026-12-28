@@ -1,11 +1,18 @@
-import { useEffect, useState, useCallback, useRef } from 'react';
+import { useEffect, useState, useCallback, useRef, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Users, Award, Activity, Phone, Mail, MapPin, ChevronLeft, ChevronRight as ChevronRightIcon, ShieldCheck, Quote, Stethoscope, FlaskConical, Pill, HeartPulse, Video, BookOpen, Apple, Droplet, Baby, Brain, Syringe, Bug, Flower2, ExternalLink, Siren, CalendarHeart, type LucideIcon } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import type { HomepageContent, Service, NewsItem, ContactInfo, HeroSlide, FAQ, CKMTVVideo } from '../types';
 import ScrollReveal from '../components/ScrollReveal';
 import { useLanguage, type Language } from '../context/LanguageContext';
-import { HelpCircle, ChevronDown } from 'lucide-react';
+import { HelpCircle, ChevronDown, Sparkles } from 'lucide-react';
+
+// New Year 2027 season: late December through early January
+function isNewYearSeason(now: Date = new Date()): boolean {
+  const month = now.getMonth();
+  const day = now.getDate();
+  return (month === 11 && day >= 20) || (month === 0 && day <= 7);
+}
 
 function getYouTubeEmbedUrl(url: string): string | null {
   try {
@@ -36,6 +43,17 @@ export default function Home() {
   const [openFaq, setOpenFaq] = useState<string | null>(null);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [loading, setLoading] = useState(true);
+
+  // New Year 2027 hero sparkles — decorative, time-boxed, and skipped for reduced-motion users
+  const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sparkles = useMemo(() => {
+    if (!isNewYearSeason() || prefersReducedMotion) return [];
+    return Array.from({ length: 14 }, (_, i) => ({
+      left: `${(i * 7.3 + 4) % 96}%`,
+      duration: `${9 + (i % 5) * 2.5}s`,
+      delay: `${(i * 1.4).toFixed(1)}s`,
+    }));
+  }, [prefersReducedMotion]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -177,9 +195,34 @@ export default function Home() {
         </div>
       )}
 
+      {/* New Year thank-you band (seasonal, homepage only) */}
+      {isNewYearSeason() && (
+        <div className="relative overflow-hidden bg-gradient-to-r from-emerald-900 via-green-800 to-emerald-900 text-white">
+          <div className="container-width py-3 text-center">
+            <p className="text-xs sm:text-sm font-medium tracking-wide text-white/95">
+              <Sparkles className="inline w-4 h-4 text-yellow-300 mr-1.5 -mt-0.5" />
+              As we step into 2027, we thank our community for 28 years of trust.
+              <Sparkles className="inline w-4 h-4 text-yellow-300 ml-1.5 -mt-0.5" />
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Hero */}
       <section className="relative h-[400px] sm:h-[500px] md:h-[580px] lg:h-[680px] flex items-center">
         <div className="absolute inset-0 overflow-hidden">
+          {/* New Year sparkles — slow drift, decorative only, hidden for reduced-motion users */}
+          {isNewYearSeason() && !prefersReducedMotion && (
+            <div className="absolute inset-0 z-20 pointer-events-none" aria-hidden="true">
+              {sparkles.map((s, i) => (
+                <span
+                  key={i}
+                  className="absolute w-1.5 h-1.5 rounded-full bg-yellow-200 animate-sparkle shadow-[0_0_8px_2px_rgba(253,230,138,0.6)]"
+                  style={{ left: s.left, bottom: '-8px', animationDuration: s.duration, animationDelay: s.delay }}
+                />
+              ))}
+            </div>
+          )}
           {slides.length > 0 ? slides.map((slide, index) => (
             <div
               key={slide.id}
@@ -260,13 +303,13 @@ export default function Home() {
             <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
               <Link
                 to={home?.hero_cta_link || '/contact'}
-                className="inline-flex items-center gap-2 bg-green-700 text-white px-5 sm:px-7 py-3 sm:py-3.5 rounded-lg font-semibold hover:bg-green-800 transition-colors shadow-lg shadow-green-700/25 text-sm sm:text-base"
+                className="btn-primary shadow-lg shadow-green-700/30"
               >
                 {home?.hero_cta_text || 'Book an Appointment'} <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/services"
-                className="inline-flex items-center gap-2 px-5 sm:px-7 py-3 sm:py-3.5 rounded-lg font-semibold border border-white/40 text-white hover:bg-white/10 hover:border-white/60 transition-all backdrop-blur-sm text-sm sm:text-base"
+                className="btn-outline-light backdrop-blur-sm"
               >
                 Our Services
               </Link>
