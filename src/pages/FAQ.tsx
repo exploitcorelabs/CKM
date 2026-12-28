@@ -25,10 +25,10 @@ export default function FAQPage() {
 
   return (
     <div>
-      <div className="bg-green-700 text-white py-16">
+      <div className="bg-green-50 py-14 md:py-16">
         <div className="container-width">
-          <h1 className="text-4xl md:text-5xl font-bold mb-3">Frequently Asked Questions</h1>
-          <p className="text-white/80 text-lg">Find answers to common questions about our services.</p>
+          <h1 className="text-3xl font-bold tracking-tight text-gray-950 md:text-4xl mb-3">Frequently Asked Questions</h1>
+          <p className="text-gray-600 text-base md:text-lg">Find answers to common questions about our services.</p>
         </div>
       </div>
       <section className="section-padding bg-white">
