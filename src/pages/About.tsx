@@ -61,7 +61,7 @@ export default function About() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="bg-white rounded-xl border border-gray-100 p-8">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-lg bg-hospital-red/10 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-lg bg-green-50 flex items-center justify-center">
                   <Target className="w-6 h-6 text-green-700" />
                 </div>
                 <h3 className="text-xl font-bold text-gray-900">Our Mission</h3>
@@ -93,7 +93,7 @@ export default function About() {
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {(about?.core_values || 'Compassion, Integrity, Excellence, Innovation, Respect, Teamwork').split(',').map((value, i) => (
               <div key={i} className="bg-gray-50 rounded-lg border border-gray-100 p-6 text-center">
-                <div className="w-10 h-10 rounded-full bg-hospital-red/10 flex items-center justify-center mx-auto mb-3">
+                <div className="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center mx-auto mb-3">
                   <Heart className="w-5 h-5 text-green-700" />
                 </div>
                 <h4 className="font-semibold text-gray-900">{value.trim()}</h4>
