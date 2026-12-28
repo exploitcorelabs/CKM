@@ -574,12 +574,12 @@ export default function Home() {
                     </div>
                     <div className="flex-1">
                       <p className="text-xs font-semibold uppercase tracking-wider text-white/80">Emergency Line</p>
-                      <a href="tel:+255786013232" className="text-lg font-bold tracking-tight text-white hover:text-white/90 md:text-xl">
-                        +255 786 013 232
+                      <a href={'tel:' + (contact?.emergency_phone || '+255 786 013 232').replace(/[^0-9+]/g, '')} className="text-lg font-bold tracking-tight text-white hover:text-white/90 md:text-xl">
+                        {contact?.emergency_phone || '+255 786 013 232'}
                       </a>
                     </div>
                     <a
-                      href="tel:+255786013232"
+                      href={'tel:' + (contact?.emergency_phone || '+255 786 013 232').replace(/[^0-9+]/g, '')}
                       className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-bold text-red-700 transition hover:gap-3 hover:bg-red-50 md:px-5"
                     >
                       <Phone className="h-4 w-4" /> Call Emergency
@@ -595,8 +595,8 @@ export default function Home() {
                     </div>
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-wider text-white/70">General Line</p>
-                      <a href="tel:+255756339619" className="text-base font-bold text-white hover:text-white/90 md:text-lg">
-                        +255 756 339 619
+                      <a href={'tel:' + (contact?.phone || '+255 756 339 619').replace(/[^0-9+]/g, '')} className="text-base font-bold text-white hover:text-white/90 md:text-lg">
+                        {contact?.phone || '+255 756 339 619'}
                       </a>
                     </div>
                   </div>
@@ -607,8 +607,8 @@ export default function Home() {
                     </div>
                     <div className="min-w-0">
                       <p className="text-xs font-semibold uppercase tracking-wider text-white/70">Email</p>
-                      <a href="mailto:barakarays@gmail.com" className="block truncate text-base font-bold text-white hover:text-white/90 md:text-lg">
-                        barakarays@gmail.com
+                      <a href={'mailto:' + (contact?.email || 'barakarays@gmail.com')} className="block truncate text-base font-bold text-white hover:text-white/90 md:text-lg">
+                        {contact?.email || 'barakarays@gmail.com'}
                       </a>
                     </div>
                   </div>
