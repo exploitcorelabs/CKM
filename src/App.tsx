@@ -11,6 +11,7 @@ import HealthTopicDetail from './pages/HealthTopicDetail';
 import FAQ from './pages/FAQ';
 import Contact from './pages/Contact';
 import Clinic from './pages/Clinic';
+import NotFound from './pages/NotFound';
 import ApiDocs from './pages/ApiDocs';
 import AdminLayout from './components/admin/AdminLayout';
 import AdminDashboard from './pages/admin/Dashboard';
@@ -61,6 +62,7 @@ function App() {
           <Route path="faq" element={<FAQ />} />
           <Route path="contact" element={<Contact />} />
           <Route path="clinic" element={<Clinic />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
         <Route path="/api-docs" element={<ApiDocs />} />
         <Route path="/admin/login" element={<AdminLogin />} />
