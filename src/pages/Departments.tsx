@@ -27,7 +27,7 @@ export default function Departments() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative bg-gradient-to-br from-green-700 via-emerald-700 to-green-800 text-white overflow-hidden py-16 md:py-20">
+      <section className="relative bg-green-900 text-white overflow-hidden py-16 md:py-20">
         <div className="absolute top-8 right-8 w-40 h-40 rounded-full bg-white/5 blur-2xl" />
         <div className="absolute bottom-10 left-10 w-56 h-56 rounded-full bg-emerald-300/10 blur-3xl" />
         <div className="relative container-width text-center">
@@ -47,17 +47,17 @@ export default function Departments() {
       </section>
 
       {/* Department Cards */}
-      <section className="section-padding bg-gray-50">
+      <section className="section-padding bg-white">
         <div className="container-width">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {departments.map((dept, i) => (
               <ScrollReveal key={dept.id} animation="fade-up" delay={i * 100}>
-                <div className="group bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100 hover:border-emerald-200">
+                <div className="group bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200 border border-gray-100 hover:border-emerald-200">
                   <div className="h-52 overflow-hidden relative">
                     <img
                       src={dept.image_url || ''}
                       alt={dept.name}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                       loading="lazy"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
