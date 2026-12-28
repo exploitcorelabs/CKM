@@ -22,13 +22,10 @@ export default function Clinic() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero */}
-      <section className="relative bg-gradient-to-br from-emerald-700 via-emerald-600 to-emerald-800 text-white overflow-hidden">
+      <section className="relative bg-green-900 text-white overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://images.pexels.com/photos/263402/pexels-photo-263402.jpeg?auto=compress&cs=tinysrgb&w=1920')] bg-cover bg-center opacity-15" />
         <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/50 to-transparent" />
 
-        {/* Floating decorative shapes */}
-        <div className="absolute top-10 right-10 w-32 h-32 rounded-full bg-white/5 blur-xl animate-pulse" />
-        <div className="absolute bottom-20 left-10 w-48 h-48 rounded-full bg-emerald-300/10 blur-2xl" />
 
         <div className="relative container-width section-padding py-16 md:py-24 text-center">
           <ScrollReveal animation="fade-up">
@@ -69,7 +66,7 @@ export default function Clinic() {
       <section className="bg-white -mt-8 relative z-10">
         <div className="container-width">
           <ScrollReveal animation="scale">
-            <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-2xl border border-gray-100 p-8 md:p-12 text-center overflow-hidden relative">
+            <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-100 p-8 md:p-12 text-center overflow-hidden relative">
               {/* Decorative gradient bar */}
               <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-600" />
 
@@ -97,7 +94,7 @@ export default function Clinic() {
       </section>
 
       {/* How to Get an Appointment */}
-      <section className="bg-gradient-to-br from-emerald-50 to-green-50 section-padding">
+      <section className="bg-gray-50 section-padding">
         <div className="container-width">
           <ScrollReveal animation="fade-up" className="text-center mb-12">
             <div className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-700 px-4 py-1.5 rounded-full text-sm font-semibold mb-4">
@@ -117,7 +114,7 @@ export default function Clinic() {
               return (
                 <ScrollReveal key={i} animation="fade-up" delay={i * 120}>
                   <div
-                    className="group bg-white rounded-2xl p-7 shadow-sm border border-gray-100 hover:shadow-xl hover:border-emerald-200 transition-all duration-300 hover:-translate-y-1"
+                    className="group bg-white rounded-2xl p-7 shadow-sm border border-gray-100 hover:shadow-md hover:border-green-200 transition-shadow duration-200"
                     onMouseEnter={() => setHoveredCard(i)}
                     onMouseLeave={() => setHoveredCard(null)}
                   >

@@ -38,7 +38,7 @@ export default function Gallery() {
           <p className="text-white/80 text-lg">Explore our facilities, events, and community.</p>
         </div>
       </div>
-      <section className="section-padding bg-gray-50">
+      <section className="section-padding bg-white">
         <div className="container-width">
           {categories.length > 0 && (
             <div className="flex flex-wrap gap-2 mb-8">
@@ -65,9 +65,9 @@ export default function Gallery() {
           )}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {filtered.map((item) => (
-              <div key={item.id} className="group relative rounded-xl overflow-hidden bg-white shadow-sm">
-                <div className="h-64 overflow-hidden">
-                  <img src={item.image_url} alt={item.caption || ''} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <div key={item.id} className="group relative overflow-hidden rounded-xl border border-gray-100 bg-white">
+                <div className="aspect-[4/3] overflow-hidden bg-gray-100">
+                  <img src={item.image_url} alt={item.caption || ''} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" />
                 </div>
                 {item.caption && (
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">

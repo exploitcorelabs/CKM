@@ -28,14 +28,14 @@ export default function News() {
       <div className="bg-green-700 text-white py-16">
         <div className="container-width">
           <h1 className="text-4xl md:text-5xl font-bold mb-3">News & Updates</h1>
-          <p className="text-white/80 text-lg">Stay informed with the latest news from City Hospital.</p>
+          <p className="text-white/80 text-lg">Hospital announcements, health updates and stories from our team.</p>
         </div>
       </div>
-      <section className="section-padding bg-gray-50">
+      <section className="section-padding bg-white">
         <div className="container-width">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {items.map((item) => (
-              <Link key={item.id} to={`/news/${item.id}`} className="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow group">
+              <Link key={item.id} to={`/news/${item.id}`} className="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow group">
                 <div className="h-52 overflow-hidden">
                   <img src={item.featured_image || ''} alt={item.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                 </div>
