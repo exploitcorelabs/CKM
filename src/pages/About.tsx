@@ -25,10 +25,10 @@ export default function About() {
   return (
     <div>
       {/* Page Header */}
-      <div className="bg-green-900 text-white py-14">
+      <div className="bg-green-50 py-14 md:py-16">
         <div className="container-width">
-          <h1 className="text-4xl md:text-5xl font-bold mb-3">About Us</h1>
-          <p className="text-white/80 text-lg">Learn about our history, mission, and commitment to excellence.</p>
+          <h1 className="text-3xl font-bold tracking-tight text-gray-950 md:text-4xl mb-3">About Us</h1>
+          <p className="text-gray-600 text-base md:text-lg">Learn about our history, mission, and commitment to excellence.</p>
         </div>
       </div>
 
