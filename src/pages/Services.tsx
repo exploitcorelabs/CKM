@@ -28,8 +28,6 @@ export default function Services() {
     <div>
       {/* Hero */}
       <section className="bg-green-50 py-14 md:py-16">
-        <div className="absolute top-8 right-8 w-40 h-40 rounded-full bg-white/5 blur-2xl" />
-        <div className="absolute bottom-10 left-10 w-56 h-56 rounded-full bg-emerald-300/10 blur-3xl" />
         <div className="relative container-width text-center">
           <ScrollReveal animation="fade-up">
             <div className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full text-sm font-medium mb-5 border border-green-100 text-green-800">
@@ -61,10 +59,6 @@ export default function Services() {
                         className="w-full h-full object-cover transition-opacity duration-200"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 hidden" />
-                      <div className="absolute bottom-3 left-3 w-10 h-10 rounded-xl bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
-                        <Stethoscope className="w-5 h-5 text-green-700" />
-                      </div>
                     </div>
                   )}
                   <div className="p-6">
