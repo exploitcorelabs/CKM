@@ -59,6 +59,21 @@
     animation: marquee-sm linear infinite;
   }
 
+  .announcement-marquee {
+    animation: marquee linear infinite;
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .announcement-marquee {
+      animation: none;
+      transform: none;
+    }
+    .announcement-marquee .announcement-copy[aria-hidden="true"] {
+      display: none;
+    }
+  }
+
   /* New Year shimmer for the 2027 ribbon */
   @keyframes shimmer {
     0% { background-position: -200% center; }
