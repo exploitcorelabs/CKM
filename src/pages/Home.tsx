@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback, useRef, useMemo } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Users, Award, Activity, Phone, Mail, MapPin, ChevronLeft, ChevronRight as ChevronRightIcon, ShieldCheck, Quote, Stethoscope, FlaskConical, Pill, HeartPulse, Video, BookOpen, Apple, Droplet, Baby, Brain, Syringe, Bug, Flower2, ExternalLink, Siren, CalendarHeart, type LucideIcon } from 'lucide-react';
 import { supabase } from '../lib/supabase';
@@ -6,13 +6,6 @@ import type { HomepageContent, Service, NewsItem, ContactInfo, HeroSlide, FAQ, C
 import ScrollReveal from '../components/ScrollReveal';
 import { useLanguage, type Language } from '../context/LanguageContext';
 import { HelpCircle, ChevronDown, Sparkles } from 'lucide-react';
-
-// New Year 2027 season: late December through early January
-function isNewYearSeason(now: Date = new Date()): boolean {
-  const month = now.getMonth();
-  const day = now.getDate();
-  return (month === 11 && day >= 20) || (month === 0 && day <= 7);
-}
 
 function getYouTubeEmbedUrl(url: string): string | null {
   try {
@@ -43,17 +36,6 @@ export default function Home() {
   const [openFaq, setOpenFaq] = useState<string | null>(null);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [loading, setLoading] = useState(true);
-
-  // New Year 2027 hero sparkles — decorative, time-boxed, and skipped for reduced-motion users
-  const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const sparkles = useMemo(() => {
-    if (!isNewYearSeason() || prefersReducedMotion) return [];
-    return Array.from({ length: 14 }, (_, i) => ({
-      left: `${(i * 7.3 + 4) % 96}%`,
-      duration: `${9 + (i % 5) * 2.5}s`,
-      delay: `${(i * 1.4).toFixed(1)}s`,
-    }));
-  }, [prefersReducedMotion]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -186,7 +168,7 @@ export default function Home() {
             <div className="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm">
               <Activity className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
               <div className="overflow-hidden">
-                <div className="whitespace-nowrap animate-marquee-sm inline-block sm:inline">
+                <div className="font-medium">
                   <strong>{home.announcement_title}</strong>: {home.announcement_text}
                 </div>
               </div>
@@ -196,20 +178,8 @@ export default function Home() {
       )}
 
       {/* Hero */}
-      <section className="relative h-[400px] sm:h-[500px] md:h-[580px] lg:h-[680px] flex items-center">
+      <section className="relative h-[420px] sm:h-[500px] md:h-[560px] lg:h-[600px] flex items-center">
         <div className="absolute inset-0 overflow-hidden">
-          {/* New Year sparkles — slow drift, decorative only, hidden for reduced-motion users */}
-          {isNewYearSeason() && !prefersReducedMotion && (
-            <div className="absolute inset-0 z-20 pointer-events-none" aria-hidden="true">
-              {sparkles.map((s, i) => (
-                <span
-                  key={i}
-                  className="absolute w-1.5 h-1.5 rounded-full bg-yellow-200 animate-sparkle shadow-[0_0_8px_2px_rgba(253,230,138,0.6)]"
-                  style={{ left: s.left, bottom: '-8px', animationDuration: s.duration, animationDelay: s.delay }}
-                />
-              ))}
-            </div>
-          )}
           {slides.length > 0 ? slides.map((slide, index) => (
             <div
               key={slide.id}
@@ -222,7 +192,7 @@ export default function Home() {
                 alt={slide.title || 'Hospital'}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/70 to-black/30" />
+              <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/55 to-black/30" />
             </div>
           )) : (
             <>
@@ -277,7 +247,7 @@ export default function Home() {
         <div className="relative container-width text-white z-10 text-center">
           <div className="max-w-3xl px-4 sm:px-0 mx-auto">
             <span className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold tracking-widest uppercase text-white/95 mb-3 sm:mb-5 mx-auto">
-              <span className="w-6 sm:w-8 h-0.5 bg-red-500" />
+              <span className="w-6 sm:w-8 h-0.5 bg-emerald-400" />
               KARIBU CHARLES KULWA MEMORIAL HOSPITAL
             </span>
             <h1 className="text-3xl sm:text-[2.8rem] md:text-5xl lg:text-[3.5rem] font-bold leading-[1.15] tracking-tight mb-3 sm:mb-5 text-white">
@@ -355,7 +325,7 @@ export default function Home() {
       {featuredServices.length > 0 && <FeaturedServices services={featuredServices} />}
 
       {/* Insurance Services */}
-      <section className="section-padding bg-gradient-to-br from-emerald-50 to-green-50">
+      <section className="section-padding bg-white">
         <div className="container-width">
           <ScrollReveal animation="fade-up" className="text-center mb-12">
             <div className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-700 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
@@ -582,7 +552,7 @@ export default function Home() {
       )}
 
       {/* Contact / Need Help */}
-      <section className="py-12 md:py-20 bg-gradient-to-br from-green-800 via-emerald-900 to-gray-950 text-white">
+      <section className="py-12 md:py-16 bg-green-900 text-white">
         <div className="container-width">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
             {/* Left column — contact & emergency */}
@@ -592,9 +562,6 @@ export default function Home() {
                 <p className="mt-3 text-sm md:text-base text-white/75 max-w-lg leading-relaxed">
                   Our team is here to assist you with appointments, inquiries, or emergency care.
                 </p>
-                <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-300">
-                  <Clock className="h-3.5 w-3.5" /> Open 24/7
-                </span>
               </div>
 
               <div className="flex flex-1 flex-col gap-4">
